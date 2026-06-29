@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Surprise For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background floating hearts + sparkles -->
+  <div class="bg-layer"></div>
+
+  <!-- Music toggle (ambient tone via Web Audio API, optional) -->
+<button><audio id="bgMusic" src="bg-music.mp3" loop></audio></button>
+
+  <!-- Page transition overlay -->
+  <div class="page-transition"></div>
+
+  <main class="screen">
+    <div class="glass-card fade-in">
+
+      <!-- Hero photo: replace src below with girl.jpg when ready -->
+      <div class="photo-frame">
+        <img src="girl.jpeg" alt="Her photo" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;>💗</div>'">
+      </div>
+
+      <h1 class="script-heading fade-in delay-1">Will You Go On A Date With Me? ❤️</h1>
+      <p class="subtitle fade-in delay-2">I made this little surprise just for you...</p>
+
+      <div class="button-row fade-in delay-3">
+        <button class="btn btn-yes" id="yesBtn">💖 YES</button>
+        <button class="btn btn-no" id="noBtn" data-dodge>🙈 NO</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      navigateWithTransition('date-options.html', '💖');
+    });
+    document.getElementById('noBtn').addEventListener('click', () => {
+      navigateWithTransition('no.html', '😅');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Our First Date 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+  <button class="music-toggle" aria-label="Toggle background music">🎵</button>
+  <div class="page-transition"></div>
+
+  <main class="screen">
+    <h1 class="script-heading fade-in delay-1">Yay!! ❤️</h1>
+    <p class="subtitle fade-in delay-2">Now choose how you'd like our first date to be.</p>
+
+    <div class="cards-grid fade-in delay-3">
+      <button class="date-card" data-choice="Cozy Cafe Date">
+        <span class="emoji">☕</span>
+        <span class="label">Cozy Cafe Date</span>
+      </button>
+      <button class="date-card" data-choice="Evening Chai + Deep Conversations">
+        <span class="emoji">🍵</span>
+        <span class="label">Evening Chai + Deep Conversations</span>
+      </button>
+      <button class="date-card" data-choice="Long Night Walk">
+        <span class="emoji">🌃</span>
+        <span class="label">Long Night Walk</span>
+      </button>
+      <button class="date-card" data-choice="Movie & Popcorn Night">
+        <span class="emoji">🎬</span>
+        <span class="label">Movie &amp; Popcorn Night</span>
+      </button>
+      <button class="date-card" data-choice="Pizza + Ice Cream Date">
+        <span class="emoji">🍕</span>
+        <span class="label">Pizza + Ice Cream Date</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.date-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const choice = card.getAttribute('data-choice');
+        sessionStorage.setItem('chosenDate', choice);
+        navigateWithTransition('success.html', '🎉');
+      });
+    });
+  </script>
+</body>
+</html>

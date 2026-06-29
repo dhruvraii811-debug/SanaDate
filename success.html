@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Congratulations! 🎉❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="page-transition"></div>
+
+  <main class="screen">
+    <div class="glass-card fade-in">
+      <h1 class="script-heading fade-in delay-1">Congratulations! 🎉❤️</h1>
+
+      <div class="big-heart fade-in delay-2">❤️</div>
+
+      <p class="subtitle fade-in delay-3" style="margin-bottom: 0.3rem;">
+        Finally, you're going out on a date with Dhruv.
+      </p>
+      <p class="subtitle fade-in delay-3" id="chosenDateText" style="font-weight:600; color: var(--rose-deep);"></p>
+
+      <p class="subtitle fade-in delay-4">
+        I promise to make this day special and full of beautiful memories. ❤️
+      </p>
+
+      <div class="button-row fade-in delay-5">
+        <button class="btn btn-yes" id="saveDateBtn">📅 Save the Date</button>
+        <button class="btn btn-no" id="homeBtn">🏠 Back to Home</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // Show which date idea was picked, if available
+    const chosen = sessionStorage.getItem('chosenDate');
+    if (chosen) {
+      document.getElementById('chosenDateText').textContent = `(${chosen})`;
+    }
+
+    // Confetti burst on load + a smaller second burst for delight
+    window.addEventListener('load', () => {
+      launchConfetti(3500);
+      setTimeout(() => launchConfetti(2200), 1800);
+    });
+
+    document.getElementById('homeBtn').addEventListener('click', () => {
+      navigateWithTransition('index.html', '🏠');
+    });
+
+    document.getElementById('saveDateBtn').addEventListener('click', () => {
+      // Simple, dependency-free "save the date" — downloads an .ics calendar file
+      const dateChoice = sessionStorage.getItem('chosenDate') || 'Our First Date';
+      const now = new Date();
+      const start = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000); // a week from now, placeholder
+      const formatDate = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `SUMMARY:Date with Dhruv - ${dateChoice}`,
+        `DTSTART:${formatDate(start)}`,
+        `DTEND:${formatDate(new Date(start.getTime() + 2 * 60 * 60 * 1000))}`,
+        'DESCRIPTION:I promise to make this day special and full of beautiful memories. ❤️',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'our-date.ics';
+      link.click();
+
+      launchConfetti(2000);
+    });
+  </script>
+</body>
+</html>

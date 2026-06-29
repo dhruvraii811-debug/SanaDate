@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry 😅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-layer"></div>
+  <div class="page-transition"></div>
+
+  <main class="screen">
+    <div class="glass-card fade-in">
+      <h1 class="script-heading fade-in delay-1">Sorry 😅</h1>
+      <div class="giant-emoji fade-in delay-2">🚫💔🙈</div>
+      <p class="subtitle fade-in delay-3">This option is not allowed.</p>
+
+      <div class="button-row fade-in delay-4">
+        <button class="btn btn-yes btn-big" id="backBtn">⬅ Go Back</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('backBtn').addEventListener('click', () => {
+      // Returns to the previous page (the original invite)
+      window.history.back();
+    });
+  </script>
+</body>
+</html>
